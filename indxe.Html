@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="A romantic single-page birthday wishes website with postcard animation, gallery, music, timeline, and celebration effects." />
+  <title>Happy Birthday My Dear</title>
+  <link rel="preload" href="styles.css" as="style" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Initial black loading screen with a 10-second countdown. -->
+  <div id="loader" class="loader" aria-live="polite">
+    <canvas id="starCanvas" class="star-canvas" aria-hidden="true"></canvas>
+    <div class="countdown-wrap">
+      <p class="countdown-label">A little surprise begins in</p>
+      <div id="countdown" class="countdown">5</div>
+    </div>
+  </div>
+
+  <!-- Decorative effect layers reused by JavaScript. -->
+  <canvas id="fireworksCanvas" class="fireworks-canvas" aria-hidden="true"></canvas>
+  <div id="celebrationLayer" class="celebration-layer" aria-hidden="true"></div>
+
+  <main id="page" class="page is-hidden">
+    <!-- Opening card sequence. -->
+    <section id="postcardStage" class="postcard-stage" aria-label="Birthday postcard opening">
+      <div class="ambient-glow" aria-hidden="true"></div>
+      <div id="postcard" class="postcard">
+        <div class="card-panel card-back">
+          <div class="stamp">LOVE</div>
+          <p>For someone very special</p>
+        </div>
+        <div class="card-panel card-front">
+          <div class="ribbon"></div>
+          <h1>Birthday<br />Surprise</h1>
+          <span class="seal">♥</span>
+        </div>
+        <div class="card-inside">
+          <p class="inside-kicker">Open this little card with a smile</p>
+          <h2>Happy Birthday!</h2>
+          <p>May your day glow with love, laughter, and beautiful memories.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main greeting message. -->
+    <section id="message" class="hero-section section-pad">
+      <div class="hero-content glass-panel">
+        <p class="eyebrow">A wish from the heart</p>
+        <h2 class="main-heading">Happy Birthday My Dear <span aria-label="heart">❤️</span></h2>
+        <p id="typewriter" class="typewriter" aria-live="polite"></p>
+      </div>
+      <div class="floating-shapes" aria-hidden="true">
+        <span class="balloon b1"></span>
+        <span class="balloon b2"></span>
+        <span class="heart h1">♥</span>
+        <span class="heart h2">♥</span>
+        <span class="spark s1"></span>
+        <span class="spark s2"></span>
+      </div>
+    </section>
+
+    <!-- Responsive photo gallery using placeholder images. -->
+    <section id="gallery" class="gallery-section section-pad">
+      <div class="section-title">
+        <p class="eyebrow">Our favorite frames</p>
+        <h2>Memories in Motion</h2>
+      </div>
+      <div class="gallery-layout">
+        <button class="carousel-btn prev" type="button" aria-label="Previous photo">‹</button>
+        <div id="carousel" class="carousel" aria-label="Rotating photo carousel">
+          <figure class="photo-card polaroid active">
+            <img src="photos/1712159040966.jpg" alt="Birthday memory 1" />
+            <figcaption>Our Story Begins</figcaption>
+          </figure>
+          <figure class="photo-card polaroid next">
+            <img src="photos/1738227588491.jpg" alt="Birthday memory 2" />
+            <figcaption>Sweet Moment</figcaption>
+          </figure>
+          <figure class="photo-card polaroid prev">
+            <img src="photos/1739872923502.jpg" alt="Birthday memory 3" />
+            <figcaption>Little Laughs</figcaption>
+          </figure>
+          <figure class="photo-card polaroid prev">
+            <img src="photos/1739872923506.jpg" alt="Birthday memory 4" />
+            <figcaption>Forever Us</figcaption>
+          </figure>
+          <figure class="photo-card polaroid prev">
+            <img src="photos/1739872923538.jpg" alt="Birthday memory 5" />
+            <figcaption>Joyful Day</figcaption>
+          </figure>
+          <figure class="photo-card polaroid prev">
+            <img src="photos/1739872923555.jpg" alt="Birthday memory 6" />
+            <figcaption>Happy Times</figcaption>
+          </figure>
+          <figure class="photo-card polaroid prev">
+            <img src="photos/1739872923573.jpg" alt="Birthday memory 7" />
+            <figcaption>Cherished</figcaption>
+          </figure>
+          <figure class="photo-card polaroid prev">
+            <img src="photos/1740554176159.jpg" alt="Birthday memory 8" />
+            <figcaption>Together</figcaption>
+          </figure>
+          <figure class="photo-card polaroid prev">
+            <img src="photos/1740554176260_1.jpg" alt="Birthday memory 9" />
+            <figcaption>Golden Memories</figcaption>
+          </figure>
+          <figure class="photo-card polaroid prev">
+            <img src="photos/1740554176307.jpg" alt="Birthday memory 10" />
+            <figcaption>Precious Times</figcaption>
+          </figure>
+          <figure class="photo-card polaroid prev">
+            <img src="photos/1740924344496.jpg" alt="Birthday memory 11" />
+            <figcaption>Always Smiling</figcaption>
+          </figure>
+          <figure class="photo-card polaroid prev">
+            <img src="photos/1740929336155.jpg" alt="Birthday memory 12" />
+            <figcaption>Warm Hugs</figcaption>
+          </figure>
+          <figure class="photo-card polaroid prev">
+            <img src="photos/1740929336170.jpg" alt="Birthday memory 13" />
+            <figcaption>Best Days</figcaption>
+          </figure>
+          <figure class="photo-card polaroid prev">
+            <img src="photos/1741017119714 (1).jpg" alt="Birthday memory 14" />
+            <figcaption>Pure Joy</figcaption>
+          </figure>
+          <figure class="photo-card polaroid prev">
+            <img src="photos/1741017119761.jpg" alt="Birthday memory 15" />
+            <figcaption>Full of Love</figcaption>
+          </figure>
+          <figure class="photo-card polaroid prev">
+            <img src="photos/1741017119767.jpg" alt="Birthday memory 16" />
+            <figcaption>Beautiful Soul</figcaption>
+          </figure>
+          <figure class="photo-card polaroid prev">
+            <img src="photos/IMG-20250823-WA0007.jpg" alt="Birthday memory 17" />
+            <figcaption>Shining Bright</figcaption>
+          </figure>
+          <figure class="photo-card polaroid prev">
+            <img src="photos/IMG_20250522_081221_618.jpg" alt="Birthday memory 18" />
+            <figcaption>Morning Glow</figcaption>
+          </figure>
+          <figure class="photo-card polaroid prev">
+            <img src="photos/IMG_20250604_143051.jpg" alt="Birthday memory 19" />
+            <figcaption>Special Day</figcaption>
+          </figure>
+          <figure class="photo-card polaroid prev">
+            <img src="photos/IMG_20250701_151255 (1).jpg" alt="Birthday memory 20" />
+            <figcaption>Heart Full</figcaption>
+          </figure>
+          <figure class="photo-card polaroid prev">
+            <img src="photos/IMG_20250722_102453.jpg" alt="Birthday memory 21" />
+            <figcaption>Laughter & Love</figcaption>
+          </figure>
+          <figure class="photo-card polaroid prev">
+            <img src="photos/IMG_20250725_153118.jpg" alt="Birthday memory 22" />
+            <figcaption>Happy Times</figcaption>
+          </figure>
+          <figure class="photo-card polaroid prev">
+            <img src="photos/IMG_20250823_125532 (1).jpg" alt="Birthday memory 23" />
+            <figcaption>Forever in Heart</figcaption>
+          </figure>
+          <figure class="photo-card polaroid prev">
+            <img src="photos/IMG_20250909_192803_962 (1).jpg" alt="Birthday memory 24" />
+            <figcaption>Magical Moments</figcaption>
+          </figure>
+          <figure class="photo-card polaroid prev">
+            <img src="photos/IMG_20250913_143426.jpg" alt="Birthday memory 25" />
+            <figcaption>Endless Smiles</figcaption>
+          </figure>
+          <figure class="photo-card polaroid prev">
+            <img src="photos/IMG_20251226_000026_367.jpg" alt="Birthday memory 26" />
+            <figcaption>Cherished Forever</figcaption>
+          </figure>
+          <figure class="photo-card polaroid prev">
+            <img src="photos/IMG_20251226_000955_963.jpg" alt="Birthday memory 27" />
+            <figcaption>Our Treasure</figcaption>
+          </figure>
+        </div>
+        <button class="carousel-btn next" type="button" aria-label="Next photo">›</button>
+      </div>
+      <div class="floating-gallery">
+        <figure class="mini-polaroid tilt-left">
+          <img src="photos/1739872923502.jpg" alt="Floating birthday photo 1" />
+          <figcaption>
+            <h4>Beautiful memories</h4>
+          </figcaption>
+        </figure>
+        <figure class="mini-polaroid tilt-right">
+          <img src="photos/IMG_20250604_143051.jpg" alt="Floating birthday photo 2" />
+          <figcaption>
+            <h4>Beautiful day</h4>
+          </figcaption>
+        </figure>
+        <figure class="mini-polaroid tilt-left soft-hide">
+          <img src="photos/1740924344496.jpg" alt="Floating birthday photo 3" />
+          <figcaption>
+            <h4>Beautiful Moment</h4>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Special Video Section -->
+    <section id="videoSection" class="video-section section-pad">
+      <div class="section-title">
+        <p class="eyebrow">A Special Moment</p>
+        <h2>Watch &amp; Smile ❤️</h2>
+      </div>
+      <div class="video-box-wrapper">
+        <!-- Animated decoration rings -->
+        <div class="video-ring ring1" aria-hidden="true"></div>
+        <div class="video-ring ring2" aria-hidden="true"></div>
+        <div class="video-ring ring3" aria-hidden="true"></div>
+        <!-- Floating hearts around the box -->
+        <span class="vid-heart vh1" aria-hidden="true">♥</span>
+        <span class="vid-heart vh2" aria-hidden="true">♥</span>
+        <span class="vid-heart vh3" aria-hidden="true">♥</span>
+        <span class="vid-heart vh4" aria-hidden="true">♥</span>
+        <span class="vid-star vs1" aria-hidden="true">✦</span>
+        <span class="vid-star vs2" aria-hidden="true">✦</span>
+        <!-- The video box itself -->
+        <div class="video-box glass-panel">
+          <div class="video-glow-border" aria-hidden="true"></div>
+          <div class="video-inner">
+            <video
+              id="birthdayVideo"
+              class="birthday-video"
+              controls
+              preload="metadata"
+              poster=""
+              aria-label="Birthday video"
+            >
+              <source src="photos/WhatsApp Video 2026-06-04 at 2.12.01 AM.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+            <!-- Overlay shown when video is not playing -->
+            <div class="video-overlay" id="videoOverlay">
+              <div class="play-pulse">
+                <button class="big-play-btn" id="bigPlayBtn" type="button" aria-label="Play birthday video">
+                  ▶
+                </button>
+              </div>
+              <p class="video-caption">Press play for a special birthday memory 🎂</p>
+            </div>
+          </div>
+          <!-- Decorative bottom strip -->
+          <div class="video-footer-strip">
+            <span>🎉</span>
+            <span>Happy Birthday</span>
+            <span>🎂</span>
+            <span>With Love</span>
+            <span>🎈</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Romantic scrolling memory timeline. -->
+    <section id="timeline" class="timeline-section section-pad">
+      <div class="section-title">
+        <p class="eyebrow">A tiny timeline</p>
+        <h2>Beautiful Moments</h2>
+      </div>
+      <div class="timeline">
+        <article class="timeline-card reveal">
+          <span class="timeline-dot"></span>
+          <h3>The First Smile</h3>
+          <p>That one smile became a memory the heart keeps replaying.</p>
+        </article>
+        <article class="timeline-card reveal">
+          <span class="timeline-dot"></span>
+          <h3>Shared Laughter</h3>
+          <p>Every laugh made ordinary days feel like celebrations.</p>
+        </article>
+        <article class="timeline-card reveal">
+          <span class="timeline-dot"></span>
+          <h3>Little Surprises</h3>
+          <p>Small moments, warm messages, and the magic of being remembered.</p>
+        </article>
+        <article class="timeline-card reveal">
+          <span class="timeline-dot"></span>
+          <h3>Today</h3>
+          <p>A day to wish you endless happiness, love, and success.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive footer question. -->
+    <footer class="wish-footer section-pad">
+      <div class="question-card glass-panel">
+        <div id="character" class="character happy-idle" aria-hidden="true">
+          <div class="face">
+            <span class="eye left"></span>
+            <span class="eye right"></span>
+            <span class="mouth"></span>
+            <span class="tear"></span>
+          </div>
+          <div class="body"></div>
+        </div>
+        <h2>Did you like this birthday surprise?</h2>
+        <p id="answerMessage" class="answer-message">Choose with your heart.</p>
+        <div class="answer-actions">
+          <button id="yesBtn" class="answer-btn yes" type="button">Yes</button>
+          <button id="noBtn" class="answer-btn no" type="button">No</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Fixed music player. The placeholder MP3 should sit beside this HTML file. -->
+  <aside id="musicPlayer" class="music-player is-hidden" aria-label="Birthday music player">
+    <div class="equalizer" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <button id="playBtn" type="button" aria-label="Play music">▶</button>
+    <button id="pauseBtn" type="button" aria-label="Pause music">Ⅱ</button>
+    <label for="volumeControl">Volume</label>
+    <input id="volumeControl" type="range" min="0" max="1" step="0.01" value="0.65" />
+    <audio id="birthdaySong" src="songa/WhatsApp Audio 2026-06-02 at 12.17.47 PM.aac" preload="auto" loop></audio>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
